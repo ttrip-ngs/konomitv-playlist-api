@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     # KonomiTV設定
     konomitv_base_url: str = "https://tv.ttripnw.com:7000"
 
+    # APIサーバ公開URL設定
+    api_base_url: str = "http://localhost:8080"
+
     # サーバ設定
     port: int = 8080
     host: str = "0.0.0.0"

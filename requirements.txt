@@ -1,0 +1,9 @@
+# KonomiTV Playlist API - 本番依存パッケージ
+
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+httpx==0.28.1
+m3u8==6.0.0
+python-dotenv==1.0.1
+pydantic==2.10.5
+pydantic-settings==2.7.0

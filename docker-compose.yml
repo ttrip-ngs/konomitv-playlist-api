@@ -1,0 +1,51 @@
+services:
+  # 開発環境
+  dev:
+    build:
+      context: .
+      target: dev
+    container_name: konomitv-playlist-dev
+    ports:
+      - "8080:8080"
+    volumes:
+      # ソースコードをマウント(hot reload用)
+      - ./src:/app/src
+      - ./tests:/app/tests
+      - ./pyproject.toml:/app/pyproject.toml
+    environment:
+      - KONOMITV_BASE_URL=${KONOMITV_BASE_URL:-https://tv.ttripnw.com:7000}
+      - PORT=8080
+      - HOST=0.0.0.0
+      - DEFAULT_QUALITY=${DEFAULT_QUALITY:-1080p}
+      - LOG_LEVEL=${LOG_LEVEL:-DEBUG}
+    restart: unless-stopped
+    networks:
+      - konomitv-net
+
+  # 本番環境
+  api:
+    build:
+      context: .
+      target: prod
+    container_name: konomitv-playlist-api
+    ports:
+      - "8080:8080"
+    environment:
+      - KONOMITV_BASE_URL=${KONOMITV_BASE_URL:-https://tv.ttripnw.com:7000}
+      - PORT=8080
+      - HOST=0.0.0.0
+      - DEFAULT_QUALITY=${DEFAULT_QUALITY:-1080p}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    restart: unless-stopped
+    networks:
+      - konomitv-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+networks:
+  konomitv-net:
+    driver: bridge
